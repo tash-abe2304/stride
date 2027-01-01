@@ -3,7 +3,8 @@
 import {
   addDays, countWeeks, formatDay, formatWeek, getMonday, getToday,
 } from './dates.js';
-import { openNewSession, openSession } from './session.js';
+import { startDragging } from './drag.js';
+import { moveSession, openNewSession, openSession } from './session.js';
 import { SPORT_LABELS } from './sports.js';
 import { PROBLEMS, changeData, readData } from './store.js';
 import { showToast } from './toast.js';
@@ -98,6 +99,9 @@ function createSessionCard(session) {
     createElement('span', 'sport-label', SPORT_LABELS[session.sport]),
     cardTitle,
   );
+  if (session.details) {
+    text.append(createElement('p', 'session-details', session.details));
+  }
 
   const tickButton = createElement('button', 'tick');
   tickButton.type = 'button';
@@ -111,6 +115,7 @@ function createSessionCard(session) {
 
 function createDay(date, sessions) {
   const day = createElement('section', 'day');
+  day.dataset.date = date;
   const heading = createElement('h2', 'day-heading', formatDay(date));
   day.append(heading);
 
@@ -201,6 +206,8 @@ export function startWeek() {
   document.getElementById('week-today').addEventListener('click', goToToday);
   document.getElementById('week-add').addEventListener('click', addSession);
   addFirstButton.addEventListener('click', () => openNewSession(getToday()));
+
+  startDragging(dayList, moveSession);
 
   // If the app was left open overnight, move on to the new day.
   document.addEventListener('visibilitychange', () => {

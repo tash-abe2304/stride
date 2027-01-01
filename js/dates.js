@@ -1,7 +1,7 @@
 // Date helpers. Dates are saved as text like "2027-01-05".
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
 
 // Turns "2027-01-05" into a local Date, or null if it isn't a real date.
 export function parseDate(text) {
@@ -21,7 +21,7 @@ export function parseDate(text) {
 // Turns "2027-01-05" into "5 Jan".
 export function formatShortDate(text) {
   const date = parseDate(text);
-  return date ? `${date.getDate()} ${MONTHS[date.getMonth()]}` : '';
+  return date ? `${date.getDate()} ${MONTH_NAMES[date.getMonth()].slice(0, 3)}` : '';
 }
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday',
@@ -71,6 +71,18 @@ export function formatDayAndYear(text) {
   const year = parseDate(text).getFullYear();
   const isThisYear = year === new Date().getFullYear();
   return isThisYear ? formatDay(text) : `${formatDay(text)} ${year}`;
+}
+
+// Turns "2027-01-05" into "January 2027".
+export function formatMonth(text) {
+  const date = parseDate(text);
+  return `${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+// Gives the 1st of a later month, or an earlier one if months is negative.
+export function moveMonth(text, months) {
+  const date = parseDate(text);
+  return toDateText(new Date(date.getFullYear(), date.getMonth() + months, 1));
 }
 
 // Describes a week, e.g. "4–10 Jan" or "28 Dec – 3 Jan".

@@ -34,9 +34,10 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 - Header: "Week N · 4–10 Jan" with previous/next buttons and a **Today** button. Swiping the header left/right changes week.
 - Today's day is highlighted and scrolled into view.
 - 7 day sections (Mon–Sun), each listing that day's sessions:
-  - sport colour and label, title, done state (details are inside the card)
+  - sport colour and label, title, up to two lines of details, done state (full details are inside the card)
 - One **+** button in the top bar adds a session. It starts on today, or Monday when viewing another week; the day is chosen in the form.
 - Session card gestures:
+  - **Drag to another day** in the week (touch: press and hold first), with **Undo**.
   - **Swipe right:** toggle done.
   - **Swipe left:** reveal **Edit · Move · Delete**.
   - **Tap:** open the Session card to read everything.
@@ -47,7 +48,7 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 ### 2. Session card (pops up over the Week screen)
 - Opens showing the session's info: sport, day, title and full details. Close with the × in the corner, a tap outside, or Esc.
 - **Edit** switches to a form for the plan fields: date, sport, title, details. Changing the date moves the session.
-- Actions: Move to previous day / next day, Move to date… (any day in any week), Duplicate, Delete.
+- Actions: Change date (Stride's own calendar, Monday first, with a dot on days that have sessions), Duplicate, Delete.
 - Details are the plan (free text). Progress comes only from logged results, never from details.
 - Log a result (fields depend on sport):
 
@@ -110,7 +111,6 @@ date,sport,title,details
 ## Out of scope for v1 (later)
 - Energy level, period day and "how it felt" on each session
 - Ramadan mode (auto-lighter weeks, after-iftar timing)
-- Drag and drop between days
 - Garmin / Strava sync
 - Cloud sync with login
 - Reminders and notifications

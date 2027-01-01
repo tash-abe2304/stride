@@ -1,7 +1,8 @@
 // The session pop-up: see a session in full, edit it, move it or add one.
 
+import { pickDate } from './calendar.js';
 import { askToConfirm, cancelQuestion } from './confirm.js';
-import { addDays, formatDay, formatDayAndYear } from './dates.js';
+import { formatDay, formatDayAndYear } from './dates.js';
 import { SPORT_LABELS } from './sports.js';
 import {
   PROBLEMS, changeData, createSession, readData,
@@ -18,22 +19,16 @@ const meta = document.getElementById('session-meta');
 const sportLabel = document.getElementById('session-sport');
 const dayText = document.getElementById('session-day');
 const detailsText = document.getElementById('session-details');
-const actions = document.getElementById('session-actions');
-
-// The small "Move to date" form inside the info view
-const moveForm = document.getElementById('move-form');
-const moveInput = document.getElementById('input-move');
 
 // The form view
 const form = document.getElementById('session-form');
-const dateInput = document.getElementById('input-date');
+const dateButton = document.getElementById('input-date');
 const sportInput = document.getElementById('input-sport');
 const titleInput = document.getElementById('input-title');
 const detailsInput = document.getElementById('input-details');
 
-const DATE_ERROR = 'Choose a date between 2000 and 2100.';
-
 let sessionId = null; // The open session, or null when adding a new one.
+let formDate = ''; // The date chosen in the form.
 let startingValues = ''; // What the form held when it opened.
 let redrawWeek; // Set by startSession.
 
@@ -87,7 +82,6 @@ function showInfo(session) {
   meta.hidden = false;
   form.hidden = true;
   error.textContent = '';
-  showMoveForm(false);
 
   heading.textContent = session.title;
   sportLabel.textContent = SPORT_LABELS[session.sport];
@@ -96,54 +90,41 @@ function showInfo(session) {
   detailsText.textContent = session.details || 'No details yet. Tap Edit to add some.';
 }
 
-function moveSession(days) {
-  const session = updateSession((item) => {
-    item.date = addDays(item.date, days);
+// Moves a session to another date, and offers to undo it.
+// Dragging a card on the Week screen uses this too.
+export function moveSession(id, newDate) {
+  let oldDate = null;
+
+  const problem = changeData((data) => {
+    const session = data.sessions.find((item) => item.id === id);
+    if (session) {
+      oldDate = session.date;
+      session.date = newDate;
+    }
   });
-  if (session) {
-    showInfo(session);
+
+  if (problem) {
+    showToast(PROBLEMS[problem]);
+    return;
+  }
+  redrawWeek();
+  if (oldDate) {
+    showToast(`Moved to ${formatDayAndYear(newDate)}.`, () => moveSession(id, oldDate));
+  } else {
+    showToast("That session can't be found any more.");
   }
 }
 
-// Swaps the action buttons for the date picker, or back again.
-function showMoveForm(isShown) {
-  moveForm.hidden = !isShown;
-  actions.hidden = isShown;
-  error.textContent = '';
-}
-
-function openMoveForm() {
+async function changeDate() {
   const session = findSession();
   if (!session) {
     closeMissingSession();
     return;
   }
-  moveInput.value = session.date;
-  showMoveForm(true);
-  moveInput.focus();
-}
-
-function closeMoveForm() {
-  showMoveForm(false);
-  document.getElementById('session-move').focus();
-}
-
-function moveToDate(event) {
-  event.preventDefault(); // Stop the browser reloading the page.
-  const date = moveInput.value;
-
-  if (!moveInput.validity.valid) {
-    error.textContent = DATE_ERROR;
-    moveInput.focus();
-    return;
-  }
-
-  const session = updateSession((item) => {
-    item.date = date;
-  });
-  if (session) {
+  const newDate = await pickDate(session.date);
+  if (newDate && newDate !== session.date) {
     closePopup();
-    showToast(`Moved to ${formatDayAndYear(date)}.`);
+    moveSession(session.id, newDate);
   }
 }
 
@@ -173,9 +154,21 @@ async function deleteSession() {
 
 /* ---------- Form view ---------- */
 
+function showFormDate(date) {
+  formDate = date;
+  dateButton.textContent = formatDayAndYear(date);
+}
+
+async function chooseFormDate() {
+  const date = await pickDate(formDate);
+  if (date) {
+    showFormDate(date);
+  }
+}
+
 function getFormValues() {
   return {
-    date: dateInput.value,
+    date: formDate,
     sport: sportInput.value,
     title: titleInput.value.trim(),
     details: detailsInput.value.trim(),
@@ -189,7 +182,7 @@ function showForm(headingText, values) {
   error.textContent = '';
 
   heading.textContent = headingText;
-  dateInput.value = values.date;
+  showFormDate(values.date);
   sportInput.value = values.sport;
   titleInput.value = values.title;
   detailsInput.value = values.details;
@@ -210,11 +203,6 @@ function saveForm(event) {
   event.preventDefault(); // Stop the browser reloading the page.
   const values = getFormValues();
 
-  if (!dateInput.validity.valid) {
-    error.textContent = DATE_ERROR;
-    dateInput.focus();
-    return;
-  }
   if (!values.title) {
     error.textContent = 'Give the session a title.';
     titleInput.focus();
@@ -312,11 +300,8 @@ export function startSession(redraw) {
       closeMissingSession();
     }
   });
-  onClick('session-earlier', () => moveSession(-1));
-  onClick('session-later', () => moveSession(1));
-  onClick('session-move', openMoveForm);
-  onClick('move-cancel', closeMoveForm);
-  moveForm.addEventListener('submit', moveToDate);
+  onClick('session-date', changeDate);
+  onClick('input-date', chooseFormDate);
   onClick('session-duplicate', duplicateSession);
   onClick('session-delete', deleteSession);
   onClick('session-cancel', cancelForm);

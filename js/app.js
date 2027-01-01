@@ -1,5 +1,6 @@
 // Start-up and switching between the four tabs.
 
+import { startCalendar } from './calendar.js';
 import { showPlan, startPlan } from './plan.js';
 import { startSession } from './session.js';
 import { PROBLEMS, askToKeepData, readData } from './store.js';
@@ -61,6 +62,7 @@ window.history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', showCurrentTab);
 startWeek();
 startSession(drawWeek);
+startCalendar();
 startPlan();
 askToKeepData();
 showCurrentTab();

@@ -111,30 +111,18 @@
     <div class="popup-body">
       <div id="session-info">
         <p id="session-details" class="popup-details"></p>
-        <div id="session-actions" class="button-grid">
-          <button id="session-edit" class="button button-wide" type="button">Edit</button>
-          <button id="session-earlier" class="button button-quiet" type="button" aria-label="Move to previous day">← Prev day</button>
-          <button id="session-later" class="button button-quiet" type="button" aria-label="Move to next day">Next day →</button>
-          <button id="session-move" class="button button-quiet button-wide" type="button">Move to date…</button>
+        <div class="button-grid">
+          <button id="session-edit" class="button" type="button">Edit</button>
+          <button id="session-date" class="button button-quiet" type="button">Change date</button>
           <button id="session-duplicate" class="button button-quiet" type="button">Duplicate</button>
           <button id="session-delete" class="button button-quiet button-danger" type="button">Delete</button>
         </div>
-
-        <!-- Takes the place of the buttons above while choosing a date. -->
-        <form id="move-form" class="move-form" novalidate hidden>
-          <label for="input-move">Move to</label>
-          <input id="input-move" type="date" min="2000-01-01" max="2100-12-31" required>
-          <div class="button-grid">
-            <button id="move-cancel" class="button button-quiet" type="button">Cancel</button>
-            <button class="button" type="submit">Move</button>
-          </div>
-        </form>
       </div>
 
       <!-- novalidate: js/session.js shows its own error messages. -->
       <form id="session-form" novalidate hidden>
-        <label for="input-date">Date</label>
-        <input id="input-date" type="date" min="2000-01-01" max="2100-12-31" required>
+        <label id="label-date" for="input-date">Date</label>
+        <button id="input-date" class="date-button" type="button" aria-labelledby="label-date input-date"></button>
         <label for="input-sport">Sport</label>
         <select id="input-sport"></select>
         <label for="input-title">Title</label>
@@ -159,7 +147,33 @@
     </form>
   </dialog>
 
-  <p id="toast" class="toast" role="status"></p>
+  <!-- js/calendar.js fills in the days. -->
+  <dialog id="calendar-dialog" class="popup calendar" aria-label="Choose a date">
+    <form class="popup-body" method="dialog">
+      <div class="calendar-bar">
+        <button id="calendar-previous" class="calendar-arrow" type="button" aria-label="Previous month">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h2 id="calendar-month" aria-live="polite"></h2>
+        <button id="calendar-next" class="calendar-arrow" type="button" aria-label="Next month">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="calendar-grid calendar-names" aria-hidden="true">
+        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+      </div>
+      <div id="calendar-days" class="calendar-grid"></div>
+      <div class="button-grid">
+        <button class="button button-quiet" value="">Cancel</button>
+        <button id="calendar-today" class="button button-quiet" type="button">Today</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast">
+    <p id="toast-text" role="status"></p>
+    <button id="toast-undo" type="button" hidden>Undo</button>
+  </div>
 
   <!-- Each link changes the end of the address, e.g. #plan. -->
   <nav class="tab-bar" aria-label="Main">
