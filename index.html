@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="See your training plan one week at a time and track your progress.">
+  <meta name="theme-color" content="#050705">
+  <title>Week · Stride</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+
+  <!-- The four screens. js/app.js shows one and hides the rest. -->
+  <main>
+    <section id="screen-week" class="screen">
+      <header class="screen-header">
+        <p class="brand">Stride</p>
+        <h1>Week</h1>
+      </header>
+      <div class="empty">
+        <h2>Ready when you are</h2>
+        <p>Your training week will show up here.</p>
+      </div>
+    </section>
+
+    <section id="screen-plan" class="screen" hidden>
+      <header class="screen-header">
+        <p class="brand">Stride</p>
+        <h1>Plan</h1>
+      </header>
+      <div class="empty">
+        <h2>No plan yet</h2>
+        <p>This is where you'll bring in your training plan.</p>
+      </div>
+    </section>
+
+    <section id="screen-progress" class="screen" hidden>
+      <header class="screen-header">
+        <p class="brand">Stride</p>
+        <h1>Progress</h1>
+      </header>
+      <div class="empty">
+        <h2>Records start here</h2>
+        <p>Your personal bests and weekly totals will show up here.</p>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" hidden>
+      <header class="screen-header">
+        <p class="brand">Stride</p>
+        <h1>Settings</h1>
+      </header>
+      <div class="empty">
+        <h2>Nothing to set yet</h2>
+        <p>Your sports, goal and backups will live here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Each link changes the end of the address, e.g. #plan. -->
+  <nav class="tab-bar" aria-label="Main">
+    <a class="tab" href="#week" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+      Week
+    </a>
+    <a class="tab" href="#plan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
+      Plan
+    </a>
+    <a class="tab" href="#progress">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      Progress
+    </a>
+    <a class="tab" href="#settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h4M13 17h8M14 4v6M10 14v6"/></svg>
+      Settings
+    </a>
+  </nav>
+
+</body>
+</html>
