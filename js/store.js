@@ -2,7 +2,7 @@
 // This is the only file allowed to touch localStorage.
 
 const STORAGE_KEY = 'stride.v1';
-const CURRENT_VERSION = 1;
+const CURRENT_VERSION = 2;
 
 // What each storage problem means, in words we can show on screen.
 export const PROBLEMS = {
@@ -59,9 +59,16 @@ function looksRight(data) {
 }
 
 // Updates data saved by an older version of Stride to the current shape.
-// Version 1 is the first, so there is nothing to convert yet. Later:
-//   if (data.version === 1) { ...change the shape...; data.version = 2; }
 function migrate(data) {
+  if (data.version === 1) {
+    // Version 2 added intervals to results.
+    for (const session of data.sessions) {
+      if (session.log) {
+        session.log.intervals = [];
+      }
+    }
+    data.version = 2;
+  }
   return data;
 }
 

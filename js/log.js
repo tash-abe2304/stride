@@ -5,6 +5,10 @@ import {
 } from './calculate.js';
 import { askToConfirm } from './confirm.js';
 import { formatShortDate } from './dates.js';
+import { readNumber, reject } from './fields.js';
+import {
+  getIntervalValues, readIntervals, showIntervals, startIntervals,
+} from './intervals.js';
 import { canDiscard, protectPopup } from './popup.js';
 import { PROBLEMS, changeData, readData } from './store.js';
 
@@ -77,7 +81,7 @@ function showLastTime(row) {
 function numberExercises() {
   [...exerciseList.children].forEach((row, index) => {
     row.setAttribute('aria-label', `Exercise ${index + 1}`);
-    row.querySelector('.exercise-remove')
+    row.querySelector('.row-remove')
       .setAttribute('aria-label', `Remove exercise ${index + 1}`);
   });
 }
@@ -88,7 +92,7 @@ function addExercise(exercise = {}) {
     const input = row.querySelector(`[name="${field}"]`);
     input.value = exercise[field] ?? (field === 'unit' ? 'reps' : '');
   }
-  row.querySelector('.exercise-remove').addEventListener('click', () => {
+  row.querySelector('.row-remove').addEventListener('click', () => {
     row.remove();
     numberExercises();
     updateCalculated();
@@ -108,6 +112,7 @@ function getFormValues() {
   for (const [name, input] of Object.entries(inputs)) {
     values[name] = input.value.trim();
   }
+  values.intervals = getIntervalValues();
   values.exercises = [...exerciseList.children].map((row) => {
     const exercise = {};
     for (const input of row.querySelectorAll('input, select')) {
@@ -120,27 +125,6 @@ function getFormValues() {
 
 function hasUnsavedChanges() {
   return session !== null && JSON.stringify(getFormValues()) !== startingValues;
-}
-
-// Stops reading the form and points at the box that needs fixing.
-function reject(input, message) {
-  throw Object.assign(new Error(message), { input });
-}
-
-// Reads a number box. Gives back null if it was left empty.
-function readNumber(input, name, { min = 0.01, max = 100000, isWhole = false } = {}) {
-  const text = input.value.trim();
-  if (text === '') {
-    return null;
-  }
-  const number = parseNumber(text, isWhole);
-  if (number === null || (isWhole && !Number.isInteger(number))) {
-    reject(input, `${name} should be a ${isWhole ? 'whole ' : ''}number.`);
-  }
-  if (number < min || number > max) {
-    reject(input, `${name} should be between ${min} and ${max}.`);
-  }
-  return number;
 }
 
 function readTime() {
@@ -192,6 +176,7 @@ function readLog() {
     avgHr: readNumber(inputs.avgHr, 'Average heart rate', heartRate),
     maxHr: readNumber(inputs.maxHr, 'Max heart rate', heartRate),
     place: inputs.place.value || null,
+    intervals: readIntervals(),
     exercises: readExercises(),
     effort: Number(inputs.effort.value) || null,
     notes: inputs.notes.value.trim(),
@@ -203,8 +188,8 @@ function readLog() {
   if (log.longest && log.distance && log.longest > log.distance) {
     reject(inputs.longest, "Longest non-stop can't be more than the distance.");
   }
-  const { exercises, ...others } = log;
-  if (exercises.length === 0 && !Object.values(others).some(Boolean)) {
+  const { exercises, intervals, ...others } = log;
+  if (exercises.length + intervals.length === 0 && !Object.values(others).some(Boolean)) {
     const firstBox = form.querySelector('input:not([hidden] *)') ?? inputs.effort;
     reject(firstBox, 'Fill in at least one box.');
   }
@@ -307,6 +292,7 @@ export function openLog(sessionToLog, onSaved) {
   }
   inputs.time.value = log?.seconds ? formatTime(log.seconds) : '';
 
+  showIntervals(sport, log?.intervals ?? []);
   exerciseList.replaceChildren();
   if (sport === 'strength') {
     const exercises = log?.exercises.length ? log.exercises : [{}];
@@ -345,5 +331,6 @@ export function startLog() {
     showLastTime(event.target.closest('.exercise'));
   });
 
+  startIntervals();
   protectPopup(dialog, hasUnsavedChanges, closeLog);
 }

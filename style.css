@@ -751,11 +751,7 @@ html:has(.popup[open]) {
   padding: 10px 8px;
 }
 
-/* Sits in the corner, level with the "Exercise" label */
-.exercise-remove {
-  position: absolute;
-  top: 0;
-  right: 0;
+.row-remove {
   display: grid;
   place-items: center;
   width: 44px;
@@ -767,7 +763,7 @@ html:has(.popup[open]) {
   cursor: pointer;
 }
 
-.exercise-remove svg {
+.row-remove svg {
   width: 18px;
   height: 18px;
   stroke: currentColor;
@@ -775,9 +771,16 @@ html:has(.popup[open]) {
   stroke-linecap: round;
 }
 
-.exercise-remove:focus-visible {
+.row-remove:focus-visible {
   outline: 3px solid var(--text);
   outline-offset: -3px;
+}
+
+/* Sits in the corner, level with the "Exercise" label */
+.exercise .row-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .exercise-numbers {
@@ -794,6 +797,64 @@ html:has(.popup[open]) {
 }
 
 .last-time:empty {
+  display: none;
+}
+
+.intervals {
+  margin-top: 18px;
+}
+
+.intervals h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.intervals h3 span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Number, distance, time, pace, remove button */
+.interval-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 1fr 50px 44px;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.interval-row input {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 4px;
+}
+
+.interval-columns {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.interval-columns span:first-child {
+  grid-column: 2;
+}
+
+.interval-number {
+  font-weight: 700;
+}
+
+.interval-pace {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.interval-summary {
+  margin: 4px 0 10px;
+  font-weight: 700;
+  white-space: pre-line; /* Keeps Average and Fastest on their own lines */
+}
+
+.interval-summary:empty {
   display: none;
 }
 

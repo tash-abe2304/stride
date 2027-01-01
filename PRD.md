@@ -54,14 +54,15 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 
 | Sport | Logged | Calculated |
 |---|---|---|
-| Run | distance (km), time, avg HR, max HR, effort 1–10, notes | pace (min/km) |
-| Bike | distance (km), time, avg HR, indoor/outdoor, effort, notes | avg speed (km/h) |
-| Swim | distance (m), time, longest non-stop (m), effort, notes | pace per 100 m |
+| Run | distance (km), time, intervals, avg HR, max HR, effort 1–10, notes | pace (min/km) |
+| Bike | distance (km), time, intervals, avg HR, indoor/outdoor, effort, notes | avg speed (km/h) |
+| Swim | distance (m), time, intervals, longest non-stop (m), effort, notes | pace per 100 m |
 | Strength | exercises (name, sets × reps × kg, add/remove rows), effort, notes | total sets |
 | Other | time, effort, notes | — |
 
 - Strength exercise names are suggested from earlier logs, so each exercise keeps one history, and the last result is shown beside it.
 - Time accepts `45` (minutes), `45:30` (mm:ss) or `1:05:00` (h:mm:ss).
+- Intervals are optional rows of distance and time (run and swim in m, bike in km), each with its own pace or speed, plus the average and fastest. They don't count towards the main distance, time or weekly totals. Interval times need a colon (`1:45`, `0:45`), because a plain `45` could mean minutes or seconds.
 - Every box is optional, but at least one must be filled in. Strength amounts can be reps or seconds (e.g. planks); no kg means bodyweight.
 - A saved result is shown in the session card and can be edited or removed. Changing the sport removes it, after asking. Removing a result leaves the session ticked as done.
 - Saving a result marks the session done.

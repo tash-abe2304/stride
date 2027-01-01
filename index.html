@@ -195,6 +195,18 @@
 
       <p id="log-calculated" class="log-calculated" aria-live="polite"></p>
 
+      <div class="intervals" data-sports="run bike swim">
+        <h3>Intervals <span>(optional)</span></h3>
+        <!-- Each box has its own label for screen readers, so these are hidden from them. -->
+        <div id="interval-columns" class="interval-row interval-columns" aria-hidden="true" hidden>
+          <span id="interval-distance-name"></span>
+          <span>Time</span>
+        </div>
+        <div id="interval-list"></div>
+        <p id="interval-summary" class="interval-summary" aria-live="polite"></p>
+        <button id="interval-add" class="button button-quiet button-full" type="button">+ Add interval</button>
+      </div>
+
       <label for="input-effort">Effort</label>
       <select id="input-effort"><option value="">–</option></select>
       <label for="input-notes">Notes</label>
@@ -208,10 +220,23 @@
     </form>
   </dialog>
 
+  <!-- js/intervals.js copies this for each interval. -->
+  <template id="interval-template">
+    <div class="interval-row" role="group">
+      <span class="interval-number" aria-hidden="true"></span>
+      <input name="distance" type="text" inputmode="decimal">
+      <input name="time" type="text" placeholder="1:45">
+      <span class="interval-pace"></span>
+      <button class="row-remove" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </template>
+
   <!-- js/log.js copies this for each exercise. -->
   <template id="exercise-template">
     <fieldset class="exercise">
-      <button class="exercise-remove" type="button">
+      <button class="row-remove" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <label>Exercise <input name="name" type="text" list="exercise-names"></label>

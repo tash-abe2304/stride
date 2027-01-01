@@ -60,6 +60,42 @@ export function describePace(sport, distance, seconds) {
   return '';
 }
 
+// Pace or speed for one interval. Its distance is always in metres.
+export function describeIntervalPace(sport, { metres, seconds }) {
+  return describePace(sport, sport === 'swim' ? metres : metres / 1000, seconds);
+}
+
+// The average and fastest pace, once two intervals have a distance and a time.
+export function summariseIntervals(sport, intervals) {
+  const timed = intervals.filter(({ metres, seconds }) => metres && seconds);
+  if (timed.length < 2) {
+    return '';
+  }
+
+  const total = { metres: 0, seconds: 0 };
+  let fastest = timed[0];
+  for (const interval of timed) {
+    total.metres += interval.metres;
+    total.seconds += interval.seconds;
+    if (interval.metres / interval.seconds > fastest.metres / fastest.seconds) {
+      fastest = interval;
+    }
+  }
+  return `Average: ${describeIntervalPace(sport, total)}\nFastest: ${describeIntervalPace(sport, fastest)}`;
+}
+
+// Describes one interval, e.g. "2. 800 m · 5:12 · 6:30 /km".
+function describeInterval(sport, interval, number) {
+  const { metres, seconds } = interval;
+  const distance = sport === 'bike' ? `${metres / 1000} km` : `${metres?.toLocaleString('en')} m`;
+  const parts = [
+    metres && distance,
+    seconds && formatTime(seconds),
+    describeIntervalPace(sport, interval),
+  ];
+  return `${number}. ${parts.filter(Boolean).join(' · ')}`;
+}
+
 // Describes one exercise's numbers, e.g. "3 × 8 × 30 kg" or "3 × 45 sec".
 export function describeExercise({ sets, reps, unit, kg }) {
   const parts = [];
@@ -101,6 +137,9 @@ export function describeLog(sport, log) {
     join(main),
     log.longest && `Longest non-stop: ${log.longest} m`,
     join(heart) && `Heart rate: ${join(heart)}`,
+    log.intervals.length > 0 && 'Intervals:',
+    ...log.intervals.map((interval, index) => describeInterval(sport, interval, index + 1)),
+    summariseIntervals(sport, log.intervals),
     ...log.exercises.map((exercise) => `${exercise.name} ${describeExercise(exercise)}`.trim()),
     totalSets && `Total sets: ${totalSets}`,
     log.effort && `Effort: ${log.effort}/10`,
