@@ -1,0 +1,207 @@
+date,sport,title,details
+2026-12-28,strength,Strength A,Light on the legs. Week 1 · Restart
+2026-12-29,bike,Gym bike intervals,"10 min easy, 3 × 5 min hard / 3 min easy, 5 min easy"
+2026-12-30,swim,Swim: baseline test,"Drills, then freestyle as far as you can without stopping"
+2026-12-31,run,Fartlek run,"10 min easy, 6 × 1 min brisk / 2 min easy, easy to 40 min"
+2026-12-31,strength,Strength B,
+2027-01-01,bike,Long easy ride,25 km easy (public holiday)
+2027-01-03,run,Long easy run,60–70 min at ~8:00–8:30/km
+2027-01-04,swim,Swim 1: technique,Drills + 8 × 25 m
+2027-01-04,strength,Strength A,Week 2 · Restart
+2027-01-05,run,Quality run,Baseline 5 km time trial. 10 min easy + 4 strides first
+2027-01-06,run,Easy run,"30–45 min, conversational. Set your HR cap today"
+2027-01-06,swim,Swim 2: easy,20–30 min easy (optional)
+2027-01-07,bike,20-min bike test (baseline),"Same gym bike. 8 min easy, then 20 min hardest steady effort"
+2027-01-07,strength,Strength B,
+2027-01-08,run,Long easy run,70 min
+2027-01-10,bike,Long easy ride,25 km
+2027-01-11,swim,Swim 1: technique,25 m → 50 m repeats
+2027-01-11,strength,Strength A,Week 3 · Base 1
+2027-01-12,run,Quality run,"5 × 2 min at ~7:00/km, 2 min jog"
+2027-01-13,run,Easy run,"30–45 min, conversational"
+2027-01-13,swim,Swim 2: easy,20–30 min easy (optional)
+2027-01-14,bike,Gym bike,3 × 6 min hard
+2027-01-14,strength,Strength B,
+2027-01-15,run,Long easy run,75 min
+2027-01-17,bike,Long easy ride,30 km
+2027-01-18,swim,Swim 1: technique,6 × 50 m
+2027-01-18,strength,Strength A,Week 4 · Base 1
+2027-01-19,run,Quality run,6 × 2 min at ~7:00/km
+2027-01-20,run,Easy run,"30–45 min, conversational"
+2027-01-20,swim,Swim 2: easy,20–30 min easy (optional)
+2027-01-21,bike,Gym bike,4 × 5 min hard
+2027-01-21,strength,Strength B,
+2027-01-22,run,Long easy run,80 min
+2027-01-24,bike,Long easy ride,30 km
+2027-01-25,swim,Swim 1: technique,8 × 50 m
+2027-01-25,strength,Strength A,Week 5 · Base 1
+2027-01-26,run,Quality run,"4 × 3 min at ~6:55/km, 2 min jog"
+2027-01-27,run,Easy run,"30–45 min, conversational"
+2027-01-27,swim,Swim 2: easy,20–30 min easy (optional)
+2027-01-28,bike,Gym bike,4 × 6 min hard
+2027-01-28,strength,Strength B,
+2027-01-29,run,Long easy run,85 min
+2027-01-31,bike,Long easy ride,35 km (Central Urban Loop)
+2027-02-01,swim,Swim test,Continuous swim test. Record metres (and 100 m time)
+2027-02-01,strength,Strength tests,"Max push-ups, plank hold, goblet squat 10 reps. Week 6 · Check-in 1"
+2027-02-02,run,5 km time trial,"10 min easy + 4 strides, then 5 km hard but even"
+2027-02-03,run,Easy-run test,3 km on your usual route at your HR cap. Record pace
+2027-02-04,bike,20-min bike test,"Same gym bike. 8 min easy, then 20 min hardest steady effort"
+2027-02-05,run,Long easy run,60 min
+2027-02-07,bike,Long easy ride,25 km
+2027-02-08,strength,"Strength (light, full body)",After iftar. Week 7 · Ramadan
+2027-02-09,run,Easy run,"Easy 25–30 min + 4 strides, after iftar"
+2027-02-10,swim,Swim: technique,"Easy, after iftar. Skip if you need to"
+2027-02-11,bike,Gym bike,"Easy spin 30 min, cadence drills"
+2027-02-12,run,Easy long run,40 min easy
+2027-02-14,bike,Easy ride,20 km easy
+2027-02-15,strength,"Strength (light, full body)",After iftar. Week 8 · Ramadan
+2027-02-16,run,Easy run,"Easy 25–30 min + 4 strides, after iftar"
+2027-02-17,swim,Swim: technique,"Easy, after iftar. Skip if you need to"
+2027-02-18,bike,Gym bike,Easy spin 30 min
+2027-02-19,run,Easy long run,40 min easy
+2027-02-21,bike,Easy ride,20–25 km easy
+2027-02-22,strength,"Strength (light, full body)",After iftar. Week 9 · Ramadan
+2027-02-23,run,Easy run,"Easy 25–30 min + 4 strides, after iftar"
+2027-02-24,swim,Swim: technique,"Easy, after iftar. Skip if you need to"
+2027-02-25,bike,Gym bike,Easy spin 30 min
+2027-02-26,run,Easy long run,45 min easy
+2027-02-28,bike,Easy ride,20–25 km easy
+2027-03-01,strength,"Strength (light, full body)",After iftar. Week 10 · Ramadan
+2027-03-02,run,Easy run,"Easy 25–30 min + 4 strides, after iftar"
+2027-03-03,swim,Swim: technique,"Easy, after iftar. Skip if you need to"
+2027-03-04,bike,Gym bike,Easy spin 30 min
+2027-03-05,run,Easy long run,45 min easy
+2027-03-07,bike,Easy ride,20–25 km easy
+2027-03-08,swim,Swim 1: technique,Drills + 50 m repeats
+2027-03-08,strength,Strength A,Week 11 · Hari Raya
+2027-03-09,run,Quality run,Easy 30 min + 6 strides
+2027-03-10,run,Easy run,"30–45 min, conversational"
+2027-03-10,swim,Swim 2: easy,20–30 min easy (optional)
+2027-03-11,bike,Gym bike,3 × 5 min hard
+2027-03-11,strength,Strength B,
+2027-03-12,run,Long easy run,50 min
+2027-03-14,bike,Long easy ride,25 km
+2027-03-15,swim,Swim 1: technique,6 × 100 m
+2027-03-15,strength,Strength A,Week 12 · Base 2
+2027-03-16,run,Quality run,6 × 2 min at ~7:00/km
+2027-03-17,run,Easy run,"30–45 min, conversational"
+2027-03-17,swim,Swim 2: easy,20–30 min easy
+2027-03-18,bike,Gym bike,3 × 6 min hard
+2027-03-18,strength,Strength B,
+2027-03-19,run,Long easy run,10 km
+2027-03-21,bike,Long easy ride,35 km (first newbie group ride)
+2027-03-22,swim,Swim 1: technique,8 × 100 m
+2027-03-22,strength,Strength A,Week 13 · Base 2
+2027-03-23,run,Quality run,4 × 4 min at 6:50–7:00/km
+2027-03-24,run,Easy run,"30–45 min, conversational"
+2027-03-24,swim,Swim 2: easy,20–30 min easy
+2027-03-25,bike,Gym bike,3 × 8 min sweet spot
+2027-03-25,strength,Strength B,
+2027-03-26,run,Long easy run,11 km
+2027-03-28,bike,Long easy ride,40 km
+2027-03-29,swim,Swim 1: technique,4 × 150 m
+2027-03-29,strength,Strength A,Week 14 · Base 2
+2027-03-30,run,Quality run,Tempo 2 × 8 min at 7:05–7:15/km
+2027-03-31,run,Easy run,"30–45 min, conversational"
+2027-03-31,swim,Swim 2: easy,20–30 min easy
+2027-04-01,bike,Gym bike,4 × 6 min hard
+2027-04-01,strength,Strength B,
+2027-04-02,run,Long easy run,12 km
+2027-04-04,bike,Long easy ride,40 km
+2027-04-05,swim,Swim test,Continuous swim + 100 m time. Record metres (and 100 m time)
+2027-04-05,strength,Strength tests,"Max push-ups, plank hold, goblet squat 10 reps. Week 15 · Check-in 2"
+2027-04-06,run,5 km time trial,"10 min easy + 4 strides, then 5 km hard but even"
+2027-04-07,run,Easy-run test,3 km on your usual route at your HR cap. Record pace
+2027-04-08,bike,20-min bike test,"Same gym bike. 8 min easy, then 20 min hardest steady effort"
+2027-04-09,run,Long easy run,9 km
+2027-04-11,bike,Long easy ride,30 km + outdoor 20-min test
+2027-04-12,swim,Swim 1: technique,4 × 200 m
+2027-04-12,strength,Strength A,Week 16 · Build 1
+2027-04-13,run,Quality run,Tempo 3 × 8 min at ~7:05/km
+2027-04-14,run,Easy run,"30–45 min, conversational"
+2027-04-14,swim,Swim 2: easy,20–30 min easy
+2027-04-15,bike,Gym bike,3 × 8 min sweet spot
+2027-04-15,strength,Strength B,
+2027-04-16,run,Long easy run,12 km
+2027-04-18,bike,Long easy ride,45 km
+2027-04-19,swim,Swim 1: technique,5 × 200 m
+2027-04-19,strength,Strength A,Week 17 · Build 1
+2027-04-20,run,Quality run,"5 × 1 km at 6:40–6:50/km, 2 min jog"
+2027-04-21,run,Easy run,"30–45 min, conversational"
+2027-04-21,swim,Swim 2: easy,20–30 min easy
+2027-04-22,bike,Gym bike,2 × 10 min sweet spot
+2027-04-22,strength,Strength B,
+2027-04-23,run,Long easy run,13 km
+2027-04-25,bike,Long easy ride,50 km
+2027-04-26,swim,Swim 1: technique,3 × 300 m
+2027-04-26,strength,Strength A,Week 18 · Build 1
+2027-04-27,run,Quality run,Tempo 20 min at ~7:05/km
+2027-04-28,run,Easy run,"30–45 min, conversational"
+2027-04-28,swim,Swim 2: easy,20–30 min easy
+2027-04-29,bike,Gym bike,5 × 3 min very hard
+2027-04-29,strength,Strength B,
+2027-04-30,run,Long easy run,14 km
+2027-05-02,bike,Long easy ride,50 km (Riverside group if ready)
+2027-05-03,swim,Swim 1: technique,2 × 400 m
+2027-05-03,strength,Strength A,Week 19 · Build 1
+2027-05-04,run,Quality run,6 × 800 m at 6:30–6:40/km
+2027-05-05,run,Easy run,"30–45 min, conversational"
+2027-05-05,swim,Swim 2: easy,20–30 min easy
+2027-05-06,bike,Gym bike,2 × 10 min sweet spot
+2027-05-06,strength,Strength B,
+2027-05-07,run,Long easy run,14 km
+2027-05-09,bike,Long easy ride,55 km
+2027-05-10,swim,Swim test,Continuous swim + 100 m time. Record metres (and 100 m time)
+2027-05-10,strength,Strength tests,"Max push-ups, plank hold, goblet squat 10 reps. Week 20 · Check-in 3"
+2027-05-11,run,5 km time trial,"10 min easy + 4 strides, then 5 km hard but even"
+2027-05-12,run,Easy-run test,3 km on your usual route at your HR cap. Record pace
+2027-05-13,bike,20-min bike test,"Same gym bike. 8 min easy, then 20 min hardest steady effort"
+2027-05-14,run,Long easy run,10 km
+2027-05-16,bike,Long easy ride,40 km + outdoor 20-min test
+2027-05-17,swim,Swim 1: technique,3 × 400 m
+2027-05-17,strength,Strength A,Week 21 · Build 2
+2027-05-18,run,Quality run,2 × 12 min at ~7:00/km
+2027-05-19,run,Easy run,"30–45 min, conversational"
+2027-05-19,swim,Swim 2: easy,20–30 min easy
+2027-05-20,bike,Gym bike,3 × 8 min sweet spot
+2027-05-20,strength,Strength B,
+2027-05-21,run,Long easy run,15 km
+2027-05-23,bike,Long easy ride,55 km
+2027-05-24,swim,Swim 1: technique,2 × 500 m
+2027-05-24,strength,Strength A,Week 22 · Build 2
+2027-05-25,run,Quality run,5 × 1 km at 6:35–6:45/km
+2027-05-26,run,Easy run,"30–45 min, conversational"
+2027-05-26,swim,Swim 2: easy,20–30 min easy
+2027-05-27,bike,Gym bike,6 × 3 min very hard
+2027-05-27,strength,Strength B,
+2027-05-28,run,Long easy run,15 km
+2027-05-30,bike,Long easy ride,60 km
+2027-05-31,swim,Swim 1: technique,800 m continuous + 4 × 100 m
+2027-05-31,strength,Strength A,Week 23 · Build 2
+2027-06-01,run,Quality run,Tempo 25 min at ~7:05/km
+2027-06-02,run,Easy run,"30–45 min, conversational"
+2027-06-02,swim,Swim 2: easy,20–30 min easy
+2027-06-03,bike,Gym bike,2 × 10 min sweet spot
+2027-06-03,strength,Strength B,
+2027-06-04,run,Long easy run,16 km
+2027-06-06,bike,Long easy ride,60 km
+2027-06-07,swim,Swim 1: technique,2 × 600 m
+2027-06-07,strength,Strength A,Week 24 · Build 2
+2027-06-08,run,Quality run,"8 × 400 m at 6:15–6:25/km, 90 s jog"
+2027-06-09,run,Easy run,"30–45 min, conversational"
+2027-06-09,swim,Swim 2: easy,20–30 min easy
+2027-06-10,bike,Gym bike,3 × 8 min sweet spot
+2027-06-10,strength,Strength B,
+2027-06-11,run,Long easy run,16 km
+2027-06-13,bike,Long easy ride,65 km
+2027-06-14,swim,Swim test,Continuous swim + 100 m time. Record metres (and 100 m time)
+2027-06-14,strength,Strength tests,"Max push-ups, plank hold, goblet squat 10 reps. Week 25 · Check-in 4"
+2027-06-15,run,5 km time trial,"10 min easy + 4 strides, then 5 km hard but even"
+2027-06-16,run,Easy-run test,3 km on your usual route at your HR cap. Record pace
+2027-06-17,bike,20-min bike test,"Same gym bike. 8 min easy, then 20 min hardest steady effort"
+2027-06-18,run,Long easy run,12 km
+2027-06-20,bike,Long easy ride,45 km + outdoor 20-min test
+2027-06-21,swim,Easy swim,Wrap-up week
+2027-06-22,run,Easy run,30 min
+2027-06-23,bike,Easy spin,30 min
