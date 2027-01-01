@@ -1,7 +1,7 @@
 // The session pop-up: see a session in full, edit it, move it or add one.
 
 import { askToConfirm, cancelQuestion } from './confirm.js';
-import { addDays, formatDay } from './dates.js';
+import { addDays, formatDay, formatDayAndYear } from './dates.js';
 import { SPORT_LABELS } from './sports.js';
 import {
   PROBLEMS, changeData, createSession, readData,
@@ -18,6 +18,11 @@ const meta = document.getElementById('session-meta');
 const sportLabel = document.getElementById('session-sport');
 const dayText = document.getElementById('session-day');
 const detailsText = document.getElementById('session-details');
+const actions = document.getElementById('session-actions');
+
+// The small "Move to date" form inside the info view
+const moveForm = document.getElementById('move-form');
+const moveInput = document.getElementById('input-move');
 
 // The form view
 const form = document.getElementById('session-form');
@@ -26,8 +31,9 @@ const sportInput = document.getElementById('input-sport');
 const titleInput = document.getElementById('input-title');
 const detailsInput = document.getElementById('input-details');
 
+const DATE_ERROR = 'Choose a date between 2000 and 2100.';
+
 let sessionId = null; // The open session, or null when adding a new one.
-let shownDate = ''; // The day the pop-up was opened from or moved to.
 let startingValues = ''; // What the form held when it opened.
 let redrawWeek; // Set by startSession.
 
@@ -81,7 +87,7 @@ function showInfo(session) {
   meta.hidden = false;
   form.hidden = true;
   error.textContent = '';
-  shownDate = session.date;
+  showMoveForm(false);
 
   heading.textContent = session.title;
   sportLabel.textContent = SPORT_LABELS[session.sport];
@@ -96,6 +102,48 @@ function moveSession(days) {
   });
   if (session) {
     showInfo(session);
+  }
+}
+
+// Swaps the action buttons for the date picker, or back again.
+function showMoveForm(isShown) {
+  moveForm.hidden = !isShown;
+  actions.hidden = isShown;
+  error.textContent = '';
+}
+
+function openMoveForm() {
+  const session = findSession();
+  if (!session) {
+    closeMissingSession();
+    return;
+  }
+  moveInput.value = session.date;
+  showMoveForm(true);
+  moveInput.focus();
+}
+
+function closeMoveForm() {
+  showMoveForm(false);
+  document.getElementById('session-move').focus();
+}
+
+function moveToDate(event) {
+  event.preventDefault(); // Stop the browser reloading the page.
+  const date = moveInput.value;
+
+  if (!moveInput.validity.valid) {
+    error.textContent = DATE_ERROR;
+    moveInput.focus();
+    return;
+  }
+
+  const session = updateSession((item) => {
+    item.date = date;
+  });
+  if (session) {
+    closePopup();
+    showToast(`Moved to ${formatDayAndYear(date)}.`);
   }
 }
 
@@ -163,7 +211,7 @@ function saveForm(event) {
   const values = getFormValues();
 
   if (!dateInput.validity.valid) {
-    error.textContent = 'Choose a date between 2000 and 2100.';
+    error.textContent = DATE_ERROR;
     dateInput.focus();
     return;
   }
@@ -201,7 +249,7 @@ function saveForm(event) {
   sessionId = newSession.id;
   redrawWeek();
   closePopup();
-  showToast(`Added to ${formatDay(values.date)}.`);
+  showToast(`Added to ${formatDayAndYear(values.date)}.`);
 }
 
 async function cancelForm() {
@@ -233,7 +281,6 @@ export function openSession(id) {
 
 export function openNewSession(date) {
   sessionId = null;
-  shownDate = date;
   dialog.showModal();
   showForm('Add session', { date, sport: 'run', title: '', details: '' });
 }
@@ -267,6 +314,9 @@ export function startSession(redraw) {
   });
   onClick('session-earlier', () => moveSession(-1));
   onClick('session-later', () => moveSession(1));
+  onClick('session-move', openMoveForm);
+  onClick('move-cancel', closeMoveForm);
+  moveForm.addEventListener('submit', moveToDate);
   onClick('session-duplicate', duplicateSession);
   onClick('session-delete', deleteSession);
   onClick('session-cancel', cancelForm);
@@ -295,9 +345,9 @@ export function startSession(redraw) {
       return;
     }
 
-    // Put keyboard users back on the card, or on that day's Add button.
+    // Put keyboard users back on the card, or on the Add button.
     const card = document.querySelector(`[data-session-id="${sessionId}"]`);
-    const addButton = document.querySelector(`[data-add-date="${shownDate}"]`);
+    const addButton = document.getElementById('week-add');
     (card ?? addButton)?.focus({ preventScroll: true });
   });
 

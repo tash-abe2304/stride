@@ -37,6 +37,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
         <button id="week-today" class="bar-button today-button" type="button">Today</button>
+        <button id="week-add" class="bar-button bar-add" type="button" aria-label="Add session">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </div>
 
       <!-- js/week.js fills in the seven days. -->
@@ -108,13 +111,24 @@
     <div class="popup-body">
       <div id="session-info">
         <p id="session-details" class="popup-details"></p>
-        <div class="button-grid">
+        <div id="session-actions" class="button-grid">
           <button id="session-edit" class="button button-wide" type="button">Edit</button>
           <button id="session-earlier" class="button button-quiet" type="button" aria-label="Move to previous day">← Prev day</button>
           <button id="session-later" class="button button-quiet" type="button" aria-label="Move to next day">Next day →</button>
+          <button id="session-move" class="button button-quiet button-wide" type="button">Move to date…</button>
           <button id="session-duplicate" class="button button-quiet" type="button">Duplicate</button>
           <button id="session-delete" class="button button-quiet button-danger" type="button">Delete</button>
         </div>
+
+        <!-- Takes the place of the buttons above while choosing a date. -->
+        <form id="move-form" class="move-form" novalidate hidden>
+          <label for="input-move">Move to</label>
+          <input id="input-move" type="date" min="2000-01-01" max="2100-12-31" required>
+          <div class="button-grid">
+            <button id="move-cancel" class="button button-quiet" type="button">Cancel</button>
+            <button class="button" type="submit">Move</button>
+          </div>
+        </form>
       </div>
 
       <!-- novalidate: js/session.js shows its own error messages. -->

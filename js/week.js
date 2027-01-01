@@ -98,9 +98,6 @@ function createSessionCard(session) {
     createElement('span', 'sport-label', SPORT_LABELS[session.sport]),
     cardTitle,
   );
-  if (session.details) {
-    text.append(createElement('p', 'session-details', session.details));
-  }
 
   const tickButton = createElement('button', 'tick');
   tickButton.type = 'button';
@@ -121,13 +118,6 @@ function createDay(date, sessions) {
     day.id = 'today';
     heading.append(createElement('span', 'today-label', 'Today'));
   }
-
-  const addButton = createElement('button', 'add-button', '+ Add');
-  addButton.type = 'button';
-  addButton.dataset.addDate = date;
-  addButton.setAttribute('aria-label', `Add session on ${formatDay(date)}`);
-  addButton.addEventListener('click', () => openNewSession(date));
-  heading.after(addButton);
 
   if (sessions.length === 0) {
     day.append(createElement('p', 'rest-day', 'Rest day'));
@@ -198,11 +188,18 @@ function changeWeek(step) {
   }
 }
 
+// Opens the form on today or, when looking at another week, on its Monday.
+function addSession() {
+  const isThisWeek = getMonday(getToday()) === shownMonday;
+  openNewSession(isThisWeek ? getToday() : shownMonday);
+}
+
 // Connects the buttons. Called once, when the app starts.
 export function startWeek() {
   document.getElementById('week-previous').addEventListener('click', () => changeWeek(-1));
   document.getElementById('week-next').addEventListener('click', () => changeWeek(1));
   document.getElementById('week-today').addEventListener('click', goToToday);
+  document.getElementById('week-add').addEventListener('click', addSession);
   addFirstButton.addEventListener('click', () => openNewSession(getToday()));
 
   // If the app was left open overnight, move on to the new day.

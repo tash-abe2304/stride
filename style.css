@@ -48,6 +48,11 @@
   box-sizing: border-box;
 }
 
+/* Anything marked hidden stays hidden, whatever else styles it */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   /* Leave room so the tab bar never covers content */
@@ -120,10 +125,6 @@ h1 {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-}
-
-.button[hidden] {
-  display: none;
 }
 
 .button-quiet {
@@ -208,7 +209,7 @@ body::before {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   height: var(--week-bar-height);
   padding: 0 max(8px, calc((100% - var(--page-width)) / 2 + 8px)) 6px;
   background: var(--black);
@@ -216,13 +217,10 @@ body::before {
   border-bottom: 6px solid var(--green);
 }
 
-.week-bar[hidden] {
-  display: none;
-}
-
 .week-label {
-  min-width: 124px;
+  min-width: 116px;
   margin: 0;
+  white-space: nowrap;
   font: italic 800 20px/1.1 var(--font-display);
   text-align: center;
 }
@@ -263,12 +261,33 @@ body::before {
 }
 
 .today-button {
-  margin: 0 12px 0 auto;
-  padding: 0 16px;
+  margin-left: auto;
+  padding: 0 10px;
   border: 2px solid var(--green);
   color: var(--green);
   font: italic 800 18px/1 var(--font-display);
   text-transform: uppercase;
+}
+
+.bar-add {
+  margin-left: 4px;
+  background: var(--green);
+  color: var(--black);
+}
+
+/* With room to spare, line the + up with the edge of the cards */
+@media (min-width: 400px) {
+  .bar-add {
+    margin: 0 12px 0 8px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .week-label {
+    min-width: 0;
+    font-size: 16px;
+  }
 }
 
 .week-content {
@@ -292,31 +311,7 @@ body::before {
 }
 
 .day {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  padding-top: 12px;
-}
-
-/* Everything below the heading and Add button uses the full width */
-.day > .rest-day,
-.day > .session-list {
-  grid-column: 1 / -1;
-}
-
-.add-button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 4px 0 12px;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: 700 16px/1 var(--font-body);
-  cursor: pointer;
-}
-
-.add-button:focus-visible {
-  outline: 3px solid var(--text);
+  padding-top: 20px;
 }
 
 .day-heading {
@@ -335,14 +330,14 @@ body::before {
 }
 
 .rest-day {
-  margin: 0;
+  margin: 6px 0 0;
   color: var(--text-muted);
 }
 
 .session-list {
   display: grid;
   gap: 10px;
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -414,18 +409,6 @@ body::before {
 
 .session-open:focus-visible::after {
   outline: 3px solid var(--text);
-}
-
-/* Shows two lines, then "…". Tap the card to read the rest. */
-.session-details {
-  display: -webkit-box;
-  margin: 2px 0 0;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  color: var(--text-muted);
-  font-size: 15px;
-  white-space: pre-line;
 }
 
 /* The button is 52px so it's easy to tap; the circle inside is smaller */
@@ -519,6 +502,11 @@ html:has(.popup[open]) {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-height: 1.2;
+}
+
+/* Space between the details and the date picker */
+.move-form {
+  margin-top: 24px;
 }
 
 /* The question pop-up has no header above it */

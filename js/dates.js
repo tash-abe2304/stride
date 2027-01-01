@@ -66,6 +66,13 @@ export function formatDay(text) {
   return `${DAY_NAMES[parseDate(text).getDay()]} ${formatShortDate(text)}`;
 }
 
+// Like formatDay, but adds the year if it isn't this year.
+export function formatDayAndYear(text) {
+  const year = parseDate(text).getFullYear();
+  const isThisYear = year === new Date().getFullYear();
+  return isThisYear ? formatDay(text) : `${formatDay(text)} ${year}`;
+}
+
 // Describes a week, e.g. "4–10 Jan" or "28 Dec – 3 Jan".
 export function formatWeek(monday) {
   const first = parseDate(monday);

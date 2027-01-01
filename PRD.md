@@ -34,12 +34,11 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 - Header: "Week N · 4–10 Jan" with previous/next buttons and a **Today** button. Swiping the header left/right changes week.
 - Today's day is highlighted and scrolled into view.
 - 7 day sections (Mon–Sun), each listing that day's sessions:
-  - sport colour and label, title, details, done state
-  - **+ Add** button per day
+  - sport colour and label, title, done state (details are inside the card)
+- One **+** button in the top bar adds a session. It starts on today, or Monday when viewing another week; the day is chosen in the form.
 - Session card gestures:
   - **Swipe right:** toggle done.
   - **Swipe left:** reveal **Edit · Move · Delete**.
-  - Long details are cut to two lines on the card.
   - **Tap:** open the Session card to read everything.
   - Delete shows an **"Session deleted · Undo"** toast for ~5 seconds.
 - Week summary strip: sessions done / planned, km run, km ridden, metres swum.
@@ -48,7 +47,8 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 ### 2. Session card (pops up over the Week screen)
 - Opens showing the session's info: sport, day, title and full details. Close with the × in the corner, a tap outside, or Esc.
 - **Edit** switches to a form for the plan fields: date, sport, title, details. Changing the date moves the session.
-- Actions: Move to previous day / next day, Duplicate, Delete.
+- Actions: Move to previous day / next day, Move to date… (any day in any week), Duplicate, Delete.
+- Details are the plan (free text). Progress comes only from logged results, never from details.
 - Log a result (fields depend on sport):
 
 | Sport | Logged | Calculated |
@@ -59,6 +59,7 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 | Strength | exercises (name, sets × reps × kg, add/remove rows), effort, notes | total sets |
 | Other | time, effort, notes | — |
 
+- Strength exercise names are suggested from earlier logs, so each exercise keeps one history, and the last result is shown beside it.
 - Time accepts `45` (minutes), `45:30` (mm:ss) or `1:05:00` (h:mm:ss).
 - Saving a result marks the session done.
 - If the result is a new personal best, show a "🎉 New PB!" toast and badge.
@@ -87,6 +88,7 @@ date,sport,title,details
    - Run: longest run, fastest 5 km, fastest 10 km (from runs at least that long, using average pace), fastest pace (runs ≥ 1 km)
    - Bike: longest ride, fastest average speed (rides ≥ 10 km)
    - Swim: longest swim, fastest pace per 100 m (swims ≥ 100 m)
+   - Strength: heaviest weight for each exercise
    - Consistency: most sessions in a week, longest streak of weeks with ≥ 80% of planned sessions done
 2. **Race results (entered manually):** name, date, distance, time, place, note.
 3. **Weekly totals:** last 8 weeks, sessions done vs planned, and distance per sport, as simple bar charts.
