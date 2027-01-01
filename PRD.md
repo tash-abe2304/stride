@@ -39,14 +39,16 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 - Session card gestures:
   - **Swipe right:** toggle done.
   - **Swipe left:** reveal **Edit · Move · Delete**.
-  - **Tap:** open the Session sheet.
+  - Long details are cut to two lines on the card.
+  - **Tap:** open the Session card to read everything.
   - Delete shows an **"Session deleted · Undo"** toast for ~5 seconds.
 - Week summary strip: sessions done / planned, km run, km ridden, metres swum.
 - Backup reminder banner if the last backup was 7+ days ago.
 
-### 2. Session sheet (slides up over the Week screen)
-- Plan fields: date, sport, title, details (all editable).
-- Actions: Move to previous day / next day, Move to date…, Duplicate, Delete.
+### 2. Session card (pops up over the Week screen)
+- Opens showing the session's info: sport, day, title and full details. Close with the × in the corner, a tap outside, or Esc.
+- **Edit** switches to a form for the plan fields: date, sport, title, details. Changing the date moves the session.
+- Actions: Move to previous day / next day, Duplicate, Delete.
 - Log a result (fields depend on sport):
 
 | Sport | Logged | Calculated |
@@ -122,7 +124,7 @@ date,sport,title,details
 1. App skeleton: 4 tabs, layout, styles
 2. Data storage + load the example plan
 3. Week screen: days, sessions, tick done
-4. Session sheet: edit, log, calculated pace/speed
+4. Session card: (a) open, edit, add; (b) log, calculated pace/speed
 5. Swipe actions + undo
 6. Plan import: AI prompt, paste/import CSV, preview
 7. Progress: PBs, races, weekly totals, benchmarks

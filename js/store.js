@@ -29,6 +29,24 @@ function createEmptyData() {
   };
 }
 
+function createId() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+// Makes a new session that hasn't been done yet.
+export function createSession({ date, sport, title, details }) {
+  return {
+    id: createId(),
+    date,
+    sport,
+    title,
+    details,
+    done: false,
+    log: null,
+    pbs: [],
+  };
+}
+
 // Checks that saved data has the main parts we expect.
 function looksRight(data) {
   return Number.isInteger(data?.version)

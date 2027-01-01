@@ -1,8 +1,9 @@
 // Start-up and switching between the four tabs.
 
 import { showPlan, startPlan } from './plan.js';
+import { startSession } from './session.js';
 import { PROBLEMS, askToKeepData, readData } from './store.js';
-import { showWeek, startWeek } from './week.js';
+import { drawWeek, showWeek, startWeek } from './week.js';
 
 const TABS = {
   week: 'Week',
@@ -59,6 +60,7 @@ window.history.scrollRestoration = 'manual';
 
 window.addEventListener('hashchange', showCurrentTab);
 startWeek();
+startSession(drawWeek);
 startPlan();
 askToKeepData();
 showCurrentTab();

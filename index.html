@@ -49,6 +49,7 @@
         <h2 id="week-empty-heading">Ready when you are</h2>
         <p id="week-empty-text"></p>
         <a id="week-plan-link" class="button" href="#plan">Get a plan</a>
+        <button id="week-add-first" class="button button-quiet" type="button">Add a session</button>
       </div>
     </section>
 
@@ -87,6 +88,62 @@
       </div>
     </section>
   </main>
+
+  <!-- The session pop-up. It shows either the info or the form. -->
+  <dialog id="session-dialog" class="popup" aria-labelledby="session-heading">
+    <button id="session-close" class="close-button" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <!-- This part stays put while the part below scrolls. -->
+    <div class="popup-header">
+      <p id="session-meta" class="session-meta" aria-live="polite">
+        <span id="session-sport" class="sport-label"></span>
+        <span id="session-day"></span>
+      </p>
+      <h2 id="session-heading" tabindex="-1"></h2>
+      <p id="session-error" class="popup-error" role="alert"></p>
+    </div>
+
+    <div class="popup-body">
+      <div id="session-info">
+        <p id="session-details" class="popup-details"></p>
+        <div class="button-grid">
+          <button id="session-edit" class="button button-wide" type="button">Edit</button>
+          <button id="session-earlier" class="button button-quiet" type="button" aria-label="Move to previous day">← Prev day</button>
+          <button id="session-later" class="button button-quiet" type="button" aria-label="Move to next day">Next day →</button>
+          <button id="session-duplicate" class="button button-quiet" type="button">Duplicate</button>
+          <button id="session-delete" class="button button-quiet button-danger" type="button">Delete</button>
+        </div>
+      </div>
+
+      <!-- novalidate: js/session.js shows its own error messages. -->
+      <form id="session-form" novalidate hidden>
+        <label for="input-date">Date</label>
+        <input id="input-date" type="date" min="2000-01-01" max="2100-12-31" required>
+        <label for="input-sport">Sport</label>
+        <select id="input-sport"></select>
+        <label for="input-title">Title</label>
+        <input id="input-title" type="text" autocomplete="off">
+        <label for="input-details">Details</label>
+        <textarea id="input-details" rows="6" placeholder="For strength, try one exercise per line"></textarea>
+        <div class="button-grid">
+          <button id="session-cancel" class="button button-quiet" type="button">Cancel</button>
+          <button class="button" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="popup" aria-labelledby="confirm-question">
+    <form class="popup-body" method="dialog">
+      <h2 id="confirm-question"></h2>
+      <div class="button-grid">
+        <button class="button button-quiet" value="no">Cancel</button>
+        <button id="confirm-yes" class="button button-warning" value="yes"></button>
+      </div>
+    </form>
+  </dialog>
 
   <p id="toast" class="toast" role="status"></p>
 

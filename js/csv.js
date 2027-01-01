@@ -2,8 +2,8 @@
 // CSV is a simple table: one row per line, with commas between the values.
 
 import { parseDate } from './dates.js';
-
-const SPORTS = ['run', 'bike', 'swim', 'strength', 'other'];
+import { SPORT_LABELS } from './sports.js';
+import { createSession } from './store.js';
 
 // Splits CSV text into rows, each a list of values.
 // It goes one character at a time because commas inside "quotes" are
@@ -50,10 +50,6 @@ function splitIntoRows(text) {
     .filter((values) => values.some((item) => item !== ''));
 }
 
-function createId() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
 // Reads a plan. Gives back { sessions, badRows }, where badRows holds
 // any rows that didn't have a real date, a known sport and a title.
 export function parsePlan(text) {
@@ -65,17 +61,10 @@ export function parsePlan(text) {
     const [date, sport = '', title, details = ''] = row;
     const sportName = sport.toLowerCase();
 
-    if (parseDate(date) && SPORTS.includes(sportName) && title) {
-      sessions.push({
-        id: createId(),
-        date,
-        sport: sportName,
-        title,
-        details,
-        done: false,
-        log: null,
-        pbs: [],
-      });
+    if (parseDate(date) && Object.hasOwn(SPORT_LABELS, sportName) && title) {
+      sessions.push(createSession({
+        date, sport: sportName, title, details,
+      }));
     } else {
       badRows.push(row);
     }

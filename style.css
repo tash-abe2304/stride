@@ -20,6 +20,7 @@
   --text-muted: #485246;
   --card: #ffffff;
   --line: #6f7a6c;
+  --danger: #b3261e;
 
   /* Fonts already on the device, so nothing is downloaded */
   --font-display: "Avenir Next Condensed", "HelveticaNeue-CondensedBold",
@@ -38,6 +39,7 @@
     --text-muted: #b4beb2;
     --card: #171c16;
     --line: #7d887a;
+    --danger: #ff9a91;
   }
 }
 
@@ -122,6 +124,22 @@ h1 {
 
 .button[hidden] {
   display: none;
+}
+
+.button-quiet {
+  border: 2px solid var(--line);
+  background: none;
+  color: var(--text);
+}
+
+.button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button-warning {
+  background: var(--danger);
+  color: var(--card);
 }
 
 .button:disabled {
@@ -274,7 +292,31 @@ body::before {
 }
 
 .day {
-  padding-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-top: 12px;
+}
+
+/* Everything below the heading and Add button uses the full width */
+.day > .rest-day,
+.day > .session-list {
+  grid-column: 1 / -1;
+}
+
+.add-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 700 16px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.add-button:focus-visible {
+  outline: 3px solid var(--text);
 }
 
 .day-heading {
@@ -293,20 +335,20 @@ body::before {
 }
 
 .rest-day {
-  margin: 6px 0 0;
+  margin: 0;
   color: var(--text-muted);
 }
 
 .session-list {
   display: grid;
   gap: 10px;
-  margin: 10px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .session {
-  --sport: var(--other);
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -316,10 +358,11 @@ body::before {
   background: var(--card);
 }
 
-.session[data-sport="run"] { --sport: var(--run); }
-.session[data-sport="bike"] { --sport: var(--bike); }
-.session[data-sport="swim"] { --sport: var(--swim); }
-.session[data-sport="strength"] { --sport: var(--strength); }
+[data-sport] { --sport: var(--other); }
+[data-sport="run"] { --sport: var(--run); }
+[data-sport="bike"] { --sport: var(--bike); }
+[data-sport="swim"] { --sport: var(--swim); }
+[data-sport="strength"] { --sport: var(--strength); }
 
 #today .session {
   outline: 2px solid var(--green);
@@ -347,14 +390,47 @@ body::before {
   line-height: 1.3;
 }
 
+.session-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* An invisible layer over the whole card that belongs to the button */
+.session-open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  content: "";
+}
+
+.session-open:focus-visible {
+  outline: none;
+}
+
+.session-open:focus-visible::after {
+  outline: 3px solid var(--text);
+}
+
+/* Shows two lines, then "…". Tap the card to read the rest. */
 .session-details {
+  display: -webkit-box;
   margin: 2px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--text-muted);
   font-size: 15px;
+  white-space: pre-line;
 }
 
 /* The button is 52px so it's easy to tap; the circle inside is smaller */
 .tick {
+  position: relative; /* Keeps it above the card's invisible layer */
   display: grid;
   flex: none;
   place-items: center;
@@ -388,6 +464,175 @@ body::before {
 
 .tick:focus-visible {
   outline: 3px solid var(--text);
+}
+
+/* ---------- Pop-ups ---------- */
+.popup {
+  width: min(480px, calc(100% - 32px));
+  max-height: 85vh;
+  max-height: 85dvh; /* Allows for the phone browser's own toolbars */
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 6px solid var(--green);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.popup[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+/* Stop the page behind scrolling while a pop-up is open */
+html:has(.popup[open]) {
+  overflow: hidden;
+}
+
+.popup-header {
+  flex: none;
+  padding: 20px 20px 8px;
+  overflow-wrap: anywhere;
+}
+
+.popup-body {
+  min-height: 0;
+  padding: 6px 20px 20px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.popup h2 {
+  font-size: 30px;
+}
+
+/* Very long titles stop after four lines. Edit shows the whole title. */
+.popup-header h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-height: 1.2;
+}
+
+/* The question pop-up has no header above it */
+#confirm-dialog .popup-body {
+  padding-top: 20px;
+}
+
+.popup h2:focus {
+  outline: none;
+}
+
+.close-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.close-button svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.close-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+}
+
+/* The space on the right keeps text clear of the close button */
+.session-meta {
+  margin: 0 0 12px;
+  padding-right: 40px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.session-meta[hidden] + h2 {
+  padding-right: 40px;
+}
+
+.popup-error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.popup-error:not(:empty) {
+  margin-top: 12px;
+}
+
+.popup-details {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.button-grid .button {
+  margin: 0;
+  padding: 12px 8px;
+}
+
+.button-wide {
+  grid-column: 1 / -1;
+}
+
+.popup label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+.popup label:first-child {
+  margin-top: 0;
+}
+
+.popup input,
+.popup select,
+.popup textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 var(--font-body); /* 16px stops iPhones zooming in */
+}
+
+.popup textarea {
+  resize: vertical;
+}
+
+.popup :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 0;
 }
 
 /* ---------- Tab bar ---------- */
