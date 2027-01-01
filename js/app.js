@@ -1,5 +1,8 @@
 // Start-up and switching between the four tabs.
 
+import { showPlan, startPlan } from './plan.js';
+import { PROBLEMS, askToKeepData, readData } from './store.js';
+
 const TABS = {
   week: 'Week',
   plan: 'Plan',
@@ -12,6 +15,14 @@ const TABS = {
 function getCurrentTab() {
   const name = window.location.hash.slice(1);
   return Object.hasOwn(TABS, name) ? name : 'week';
+}
+
+// Shows a warning on every screen if saved data can't be used.
+function warnAboutStorage() {
+  const { problem } = readData();
+  const warning = document.getElementById('storage-warning');
+  warning.hidden = !problem;
+  warning.textContent = problem ? PROBLEMS[problem] : '';
 }
 
 // Shows the current tab's screen, hides the others and highlights its tab.
@@ -31,9 +42,16 @@ function showCurrentTab() {
     }
   }
 
+  warnAboutStorage();
+  if (current === 'plan') {
+    showPlan();
+  }
+
   document.title = `${TABS[current]} · Stride`;
   window.scrollTo(0, 0);
 }
 
 window.addEventListener('hashchange', showCurrentTab);
+startPlan();
+askToKeepData();
 showCurrentTab();

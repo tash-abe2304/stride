@@ -15,6 +15,9 @@
 
   <!-- The four screens. js/app.js shows one and hides the rest. -->
   <main>
+    <!-- Only shown when saved data can't be used. -->
+    <p id="storage-warning" class="warning" role="alert" hidden></p>
+
     <section id="screen-week" class="screen">
       <header class="screen-header">
         <p class="brand">Stride</p>
@@ -32,8 +35,10 @@
         <h1>Plan</h1>
       </header>
       <div class="empty">
-        <h2>No plan yet</h2>
-        <p>This is where you'll bring in your training plan.</p>
+        <h2 id="plan-heading">No plan yet</h2>
+        <p id="plan-summary"></p>
+        <button id="load-example" class="button" type="button" hidden>Load example plan</button>
+        <p id="plan-message" role="status"></p>
       </div>
     </section>
 

@@ -5,6 +5,7 @@
   /* The same in light and dark mode */
   --black: #050705;
   --green: #2fe82b;
+  --warning: #ffc53d;
   --on-black: #ffffff;
   --on-black-muted: #b4beb2;
 
@@ -91,6 +92,43 @@ h1 {
 .empty p {
   margin: 10px 0 0;
   color: var(--text-muted);
+}
+
+/* ---------- Buttons and messages ---------- */
+.button {
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--black);
+  font: italic 800 20px/1.2 var(--font-display);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.warning {
+  margin: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  background: var(--warning);
+  color: var(--black);
+  font-weight: 600;
+}
+
+/* The warning already leaves room for the phone's notch */
+.warning:not([hidden]) ~ .screen .screen-header {
+  padding-top: 20px;
 }
 
 /* ---------- Tab bar ---------- */
