@@ -49,7 +49,7 @@ Keep files small and focused. Prefer clear names over clever code.
 ## UI rules
 - Phone first: test at 360px wide. Touch targets at least 44px. Inputs 16px font (prevents iPhone zoom).
 - Support light and dark mode with CSS variables and `prefers-color-scheme`.
-- Look: bold and athletic. Black `#050705` and electric green `#39ff14`, with heavy, condensed, italic headings. On light backgrounds use green as a fill with black text, never as text (too hard to read). Sport colours should be distinct and readable in both modes.
+- Look: bold and athletic. Black `#050705` and electric green `#2fe82b`, with heavy, condensed, italic headings. On light backgrounds use green as a fill with black text, never as text (too hard to read). Sport colours should be distinct and readable in both modes.
 - No browser `alert()`/`confirm()`/`prompt()`: build in-app dialogs and toasts.
 - Set user-entered text with `textContent`, or escape it, before inserting into HTML.
 - Respect `prefers-reduced-motion`.
