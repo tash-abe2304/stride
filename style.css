@@ -331,6 +331,11 @@ body::before {
   font-weight: 600;
 }
 
+.week-totals {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
 .day {
   padding-top: 20px;
 }
@@ -677,6 +682,119 @@ html:has(.popup[open]) {
 .date-button {
   text-align: left;
   cursor: pointer;
+}
+
+/* ---------- Results ---------- */
+.full-row {
+  grid-column: 1 / -1;
+}
+
+.button-full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.result {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 6px solid var(--green);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.result h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.result ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: pre-line;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 14px 10px;
+}
+
+.field-grid label {
+  margin: 0 0 6px;
+}
+
+.log-calculated {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.exercise {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 20px 12px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.exercise label {
+  margin: 0;
+  font-size: 14px;
+}
+
+.exercise input,
+.exercise select {
+  margin-top: 4px;
+  padding: 10px 8px;
+}
+
+/* Sits in the corner, level with the "Exercise" label */
+.exercise-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.exercise-remove svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.exercise-remove:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+}
+
+.exercise-numbers {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr 1.35fr 1.35fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.last-time {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.last-time:empty {
+  display: none;
 }
 
 /* ---------- Calendar ---------- */

@@ -1,8 +1,11 @@
 // The session pop-up: see a session in full, edit it, move it or add one.
 
 import { pickDate } from './calendar.js';
-import { askToConfirm, cancelQuestion } from './confirm.js';
+import { describeLog } from './calculate.js';
+import { askToConfirm } from './confirm.js';
 import { formatDay, formatDayAndYear } from './dates.js';
+import { openLog } from './log.js';
+import { canDiscard, protectPopup } from './popup.js';
 import { SPORT_LABELS } from './sports.js';
 import {
   PROBLEMS, changeData, createSession, readData,
@@ -10,6 +13,7 @@ import {
 import { showToast } from './toast.js';
 
 const dialog = document.getElementById('session-dialog');
+const popupBody = dialog.querySelector('.popup-body');
 const heading = document.getElementById('session-heading');
 const error = document.getElementById('session-error');
 
@@ -19,6 +23,9 @@ const meta = document.getElementById('session-meta');
 const sportLabel = document.getElementById('session-sport');
 const dayText = document.getElementById('session-day');
 const detailsText = document.getElementById('session-details');
+const result = document.getElementById('session-result');
+const resultLines = document.getElementById('session-result-lines');
+const logButton = document.getElementById('session-log');
 
 // The form view
 const form = document.getElementById('session-form');
@@ -77,6 +84,33 @@ function updateSession(makeChange) {
 
 /* ---------- Info view ---------- */
 
+// Lists what was logged, if anything.
+function showResult(session) {
+  const lines = session.log ? describeLog(session.sport, session.log) : [];
+  result.hidden = lines.length === 0;
+  resultLines.replaceChildren(...lines.map((line) => {
+    const item = document.createElement('li');
+    item.textContent = line;
+    return item;
+  }));
+  logButton.textContent = session.log ? 'Edit result' : 'Log result';
+}
+
+function logResult() {
+  const session = findSession();
+  if (!session) {
+    closeMissingSession();
+    return;
+  }
+  openLog(session, () => {
+    redrawWeek();
+    const saved = findSession();
+    if (saved) {
+      showInfo(saved);
+    }
+  });
+}
+
 function showInfo(session) {
   info.hidden = false;
   meta.hidden = false;
@@ -88,6 +122,7 @@ function showInfo(session) {
   sportLabel.dataset.sport = session.sport;
   dayText.textContent = formatDay(session.date) + (session.done ? ' · Done' : '');
   detailsText.textContent = session.details || 'No details yet. Tap Edit to add some.';
+  showResult(session);
 }
 
 // Moves a session to another date, and offers to undo it.
@@ -186,6 +221,7 @@ function showForm(headingText, values) {
   sportInput.value = values.sport;
   titleInput.value = values.title;
   detailsInput.value = values.details;
+  popupBody.scrollTop = 0;
   startingValues = JSON.stringify(getFormValues());
   heading.focus();
 }
@@ -194,12 +230,7 @@ function hasUnsavedChanges() {
   return !form.hidden && JSON.stringify(getFormValues()) !== startingValues;
 }
 
-// If something was typed, checks that it's OK to lose it.
-async function canLeaveForm() {
-  return !hasUnsavedChanges() || askToConfirm('Discard your changes?', 'Discard');
-}
-
-function saveForm(event) {
+async function saveForm(event) {
   event.preventDefault(); // Stop the browser reloading the page.
   const values = getFormValues();
 
@@ -220,7 +251,18 @@ function saveForm(event) {
   }
 
   if (sessionId) {
-    const session = updateSession((item) => Object.assign(item, values));
+    // A run's result makes no sense for a swim, so it can't be kept.
+    const saved = findSession();
+    const losesResult = Boolean(saved?.log) && saved.sport !== values.sport;
+    if (losesResult && !await askToConfirm('Change the sport and remove the result?', 'Change')) {
+      return;
+    }
+    const session = updateSession((item) => {
+      Object.assign(item, values);
+      if (losesResult) {
+        item.log = null;
+      }
+    });
     if (session) {
       showInfo(session);
       heading.focus();
@@ -241,7 +283,7 @@ function saveForm(event) {
 }
 
 async function cancelForm() {
-  if (!await canLeaveForm()) {
+  if (!await canDiscard(hasUnsavedChanges)) {
     return;
   }
   const session = findSession();
@@ -264,6 +306,7 @@ export function openSession(id) {
   }
   showInfo(session);
   dialog.showModal();
+  popupBody.scrollTop = 0; // Browsers remember the last scroll position.
   heading.focus();
 }
 
@@ -274,7 +317,7 @@ export function openNewSession(date) {
 }
 
 async function closeSession() {
-  if (await canLeaveForm()) {
+  if (await canDiscard(hasUnsavedChanges)) {
     closePopup();
   }
 }
@@ -300,6 +343,7 @@ export function startSession(redraw) {
       closeMissingSession();
     }
   });
+  onClick('session-log', logResult);
   onClick('session-date', changeDate);
   onClick('input-date', chooseFormDate);
   onClick('session-duplicate', duplicateSession);
@@ -307,11 +351,7 @@ export function startSession(redraw) {
   onClick('session-cancel', cancelForm);
   form.addEventListener('submit', saveForm);
 
-  // The Esc key
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeSession();
-  });
+  protectPopup(dialog, hasUnsavedChanges, closePopup);
 
   // A tap outside the card lands on the dialog itself. This is ignored
   // while the form is open, so a stray tap can't interrupt typing.
@@ -322,25 +362,13 @@ export function startSession(redraw) {
   });
 
   dialog.addEventListener('close', () => {
-    // Browsers can force a pop-up shut, for example if Esc is pressed
-    // several times. If that would lose typed text, open it again.
-    if (hasUnsavedChanges()) {
-      cancelQuestion();
-      dialog.showModal();
-      return;
+    if (dialog.open) {
+      return; // protectPopup opened it again.
     }
 
     // Put keyboard users back on the card, or on the Add button.
     const card = document.querySelector(`[data-session-id="${sessionId}"]`);
     const addButton = document.getElementById('week-add');
     (card ?? addButton)?.focus({ preventScroll: true });
-  });
-
-  // The back button changes the tab, so don't leave the pop-up behind,
-  // unless that would lose typed text.
-  window.addEventListener('hashchange', () => {
-    if (!hasUnsavedChanges()) {
-      closePopup();
-    }
   });
 }

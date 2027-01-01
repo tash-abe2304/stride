@@ -1,5 +1,6 @@
 // The Week screen: seven days of sessions, with a tick button on each.
 
+import { tidyNumber } from './calculate.js';
 import {
   addDays, countWeeks, formatDay, formatWeek, getMonday, getToday,
 } from './dates.js';
@@ -15,12 +16,16 @@ const weekNumber = document.getElementById('week-number');
 const dates = document.getElementById('week-dates');
 const content = document.getElementById('week-content');
 const progress = document.getElementById('week-progress');
+const totals = document.getElementById('week-totals');
 const dayList = document.getElementById('week-days');
 const empty = document.getElementById('week-empty');
 const emptyHeading = document.getElementById('week-empty-heading');
 const emptyText = document.getElementById('week-empty-text');
 const planLink = document.getElementById('week-plan-link');
 const addFirstButton = document.getElementById('week-add-first');
+
+// Keeps words like "1,500 m swum" together on one line.
+const NO_BREAK_SPACE = '\u00a0';
 
 // The week on screen is remembered by its Monday.
 let today = getToday();
@@ -42,6 +47,23 @@ function getWeekTitle(sessions) {
   return number >= 1 ? `Week ${number}` : 'Week';
 }
 
+// Adds up the logged distances, e.g. "12.4 km run · 1,500 m swum".
+function describeTotals(sessions) {
+  const addUp = (sport) => tidyNumber(sessions
+    .filter((session) => session.sport === sport)
+    .reduce((total, session) => total + (session.log?.distance ?? 0), 0));
+
+  const parts = [
+    [addUp('run'), 'km run'],
+    [addUp('bike'), 'km ridden'],
+    [addUp('swim'), 'm swum'],
+  ];
+  return parts
+    .filter(([distance]) => distance > 0)
+    .map(([distance, words]) => `${distance.toLocaleString('en')} ${words}`.replaceAll(' ', NO_BREAK_SPACE))
+    .join(' · ');
+}
+
 function showProgress(sessions) {
   const sunday = addDays(shownMonday, 6);
   const planned = sessions.filter(
@@ -53,6 +75,7 @@ function showProgress(sessions) {
   progress.textContent = planned.length === 0
     ? 'No sessions this week'
     : `${doneCount} of ${planned.length} ${word} done`;
+  totals.textContent = describeTotals(planned);
 }
 
 // Marks a session done, or not done if it already was, and saves it.

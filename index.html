@@ -45,6 +45,7 @@
       <!-- js/week.js fills in the seven days. -->
       <div id="week-content" class="week-content" hidden>
         <p id="week-progress" class="week-progress"></p>
+        <p id="week-totals" class="week-totals"></p>
         <div id="week-days"></div>
       </div>
 
@@ -111,8 +112,13 @@
     <div class="popup-body">
       <div id="session-info">
         <p id="session-details" class="popup-details"></p>
+        <div id="session-result" class="result" hidden>
+          <h3>Result</h3>
+          <ul id="session-result-lines"></ul>
+        </div>
         <div class="button-grid">
-          <button id="session-edit" class="button" type="button">Edit</button>
+          <button id="session-log" class="button full-row" type="button">Log result</button>
+          <button id="session-edit" class="button button-quiet" type="button">Edit</button>
           <button id="session-date" class="button button-quiet" type="button">Change date</button>
           <button id="session-duplicate" class="button button-quiet" type="button">Duplicate</button>
           <button id="session-delete" class="button button-quiet button-danger" type="button">Delete</button>
@@ -136,6 +142,88 @@
       </form>
     </div>
   </dialog>
+
+  <!-- The result form. data-sports lists the sports that use each part. -->
+  <dialog id="log-dialog" class="popup" aria-labelledby="log-heading">
+    <button id="log-close" class="close-button" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="popup-header">
+      <p id="log-title" class="session-meta"></p>
+      <h2 id="log-heading" tabindex="-1">Log result</h2>
+      <p id="log-error" class="popup-error" role="alert"></p>
+    </div>
+
+    <form id="log-form" class="popup-body" novalidate autocomplete="off">
+      <div class="field-grid">
+        <div data-sports="run bike swim">
+          <label id="label-distance" for="input-distance">Distance (km)</label>
+          <input id="input-distance" type="text" inputmode="decimal">
+        </div>
+        <div data-sports="run bike swim other">
+          <label for="input-time">Time</label>
+          <input id="input-time" type="text" placeholder="45:30">
+        </div>
+        <div data-sports="run bike">
+          <label for="input-avg-hr">Average HR</label>
+          <input id="input-avg-hr" type="text" inputmode="numeric">
+        </div>
+        <div data-sports="run">
+          <label for="input-max-hr">Max HR</label>
+          <input id="input-max-hr" type="text" inputmode="numeric">
+        </div>
+        <div data-sports="bike">
+          <label for="input-place">Where</label>
+          <select id="input-place">
+            <option value="">–</option>
+            <option>Indoor</option>
+            <option>Outdoor</option>
+          </select>
+        </div>
+        <div class="full-row" data-sports="swim">
+          <label for="input-longest">Longest non-stop (m)</label>
+          <input id="input-longest" type="text" inputmode="numeric">
+        </div>
+      </div>
+
+      <div data-sports="strength">
+        <div id="exercise-list"></div>
+        <button id="exercise-add" class="button button-quiet button-full" type="button">+ Add exercise</button>
+        <datalist id="exercise-names"></datalist>
+      </div>
+
+      <p id="log-calculated" class="log-calculated" aria-live="polite"></p>
+
+      <label for="input-effort">Effort</label>
+      <select id="input-effort"><option value="">–</option></select>
+      <label for="input-notes">Notes</label>
+      <textarea id="input-notes" rows="3"></textarea>
+
+      <div class="button-grid">
+        <button id="log-cancel" class="button button-quiet" type="button">Cancel</button>
+        <button class="button" type="submit">Save</button>
+        <button id="log-remove" class="button button-quiet button-danger full-row" type="button" hidden>Remove result</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- js/log.js copies this for each exercise. -->
+  <template id="exercise-template">
+    <fieldset class="exercise">
+      <button class="exercise-remove" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <label>Exercise <input name="name" type="text" list="exercise-names"></label>
+      <p class="last-time"></p>
+      <div class="exercise-numbers">
+        <label>Sets <input name="sets" type="text" inputmode="numeric"></label>
+        <label>Amount <input name="reps" type="text" inputmode="numeric"></label>
+        <label>Unit <select name="unit"><option>reps</option><option>sec</option></select></label>
+        <label>kg <input name="kg" type="text" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+  </template>
 
   <dialog id="confirm-dialog" class="popup" aria-labelledby="confirm-question">
     <form class="popup-body" method="dialog">

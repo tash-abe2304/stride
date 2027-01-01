@@ -42,7 +42,7 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
   - **Swipe left:** reveal **Edit · Move · Delete**.
   - **Tap:** open the Session card to read everything.
   - Delete shows an **"Session deleted · Undo"** toast for ~5 seconds.
-- Week summary strip: sessions done / planned, km run, km ridden, metres swum.
+- Week summary strip: sessions done / planned, then km run, km ridden and metres swum from logged results (only the ones above zero).
 - Backup reminder banner if the last backup was 7+ days ago.
 
 ### 2. Session card (pops up over the Week screen)
@@ -62,6 +62,8 @@ Bottom tab bar with 4 tabs: **Week · Plan · Progress · Settings**.
 
 - Strength exercise names are suggested from earlier logs, so each exercise keeps one history, and the last result is shown beside it.
 - Time accepts `45` (minutes), `45:30` (mm:ss) or `1:05:00` (h:mm:ss).
+- Every box is optional, but at least one must be filled in. Strength amounts can be reps or seconds (e.g. planks); no kg means bodyweight.
+- A saved result is shown in the session card and can be edited or removed. Changing the sport removes it, after asking. Removing a result leaves the session ticked as done.
 - Saving a result marks the session done.
 - If the result is a new personal best, show a "🎉 New PB!" toast and badge.
 
