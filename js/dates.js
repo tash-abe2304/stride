@@ -23,3 +23,55 @@ export function formatShortDate(text) {
   const date = parseDate(text);
   return date ? `${date.getDate()} ${MONTHS[date.getMonth()]}` : '';
 }
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday',
+  'Thursday', 'Friday', 'Saturday'];
+
+// Turns a Date into text like "2027-01-05", using the local date.
+function toDateText(date) {
+  const year = String(date.getFullYear()).padStart(4, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function getToday() {
+  return toDateText(new Date());
+}
+
+// Moves a date forward, or back if days is negative.
+export function addDays(text, days) {
+  const date = parseDate(text);
+  date.setDate(date.getDate() + days);
+  return toDateText(date);
+}
+
+// Finds the Monday that starts a date's week.
+export function getMonday(text) {
+  // getDay() counts from Sunday = 0, so shift it to make Monday = 0.
+  const daysSinceMonday = (parseDate(text).getDay() + 6) % 7;
+  return addDays(text, -daysSinceMonday);
+}
+
+// Counts the weeks from one Monday to another.
+export function countWeeks(fromMonday, toMonday) {
+  const millisecondsPerWeek = 7 * 24 * 60 * 60 * 1000;
+  const gap = parseDate(toMonday) - parseDate(fromMonday);
+  // Clock changes can make a week an hour longer or shorter, so round.
+  return Math.round(gap / millisecondsPerWeek);
+}
+
+// Turns "2027-01-05" into "Tuesday 5 Jan".
+export function formatDay(text) {
+  return `${DAY_NAMES[parseDate(text).getDay()]} ${formatShortDate(text)}`;
+}
+
+// Describes a week, e.g. "4–10 Jan" or "28 Dec – 3 Jan".
+export function formatWeek(monday) {
+  const first = parseDate(monday);
+  const sunday = addDays(monday, 6);
+  const isOneMonth = first.getMonth() === parseDate(sunday).getMonth();
+  return isOneMonth
+    ? `${first.getDate()}–${formatShortDate(sunday)}`
+    : `${formatShortDate(monday)} – ${formatShortDate(sunday)}`;
+}

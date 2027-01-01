@@ -2,6 +2,7 @@
 
 import { showPlan, startPlan } from './plan.js';
 import { PROBLEMS, askToKeepData, readData } from './store.js';
+import { showWeek, startWeek } from './week.js';
 
 const TABS = {
   week: 'Week',
@@ -43,15 +44,21 @@ function showCurrentTab() {
   }
 
   warnAboutStorage();
-  if (current === 'plan') {
+  window.scrollTo(0, 0);
+  if (current === 'week') {
+    showWeek();
+  } else if (current === 'plan') {
     showPlan();
   }
 
   document.title = `${TABS[current]} · Stride`;
-  window.scrollTo(0, 0);
 }
 
+// Stop the browser restoring an old scroll position over our own.
+window.history.scrollRestoration = 'manual';
+
 window.addEventListener('hashchange', showCurrentTab);
+startWeek();
 startPlan();
 askToKeepData();
 showCurrentTab();

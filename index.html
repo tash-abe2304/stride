@@ -21,11 +21,34 @@
     <section id="screen-week" class="screen">
       <header class="screen-header">
         <p class="brand">Stride</p>
-        <h1>Week</h1>
+        <h1 id="week-title">Week</h1>
       </header>
-      <div class="empty">
-        <h2>Ready when you are</h2>
-        <p>Your training week will show up here.</p>
+
+      <!-- Stays at the top of the screen while you scroll. -->
+      <div id="week-bar" class="week-bar" hidden>
+        <button id="week-previous" class="bar-button" type="button" aria-label="Previous week">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <p class="week-label" aria-live="polite">
+          <span id="week-number" class="week-number"></span>
+          <span id="week-dates"></span>
+        </p>
+        <button id="week-next" class="bar-button" type="button" aria-label="Next week">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button id="week-today" class="bar-button today-button" type="button">Today</button>
+      </div>
+
+      <!-- js/week.js fills in the seven days. -->
+      <div id="week-content" class="week-content" hidden>
+        <p id="week-progress" class="week-progress"></p>
+        <div id="week-days"></div>
+      </div>
+
+      <div id="week-empty" class="empty">
+        <h2 id="week-empty-heading">Ready when you are</h2>
+        <p id="week-empty-text"></p>
+        <a id="week-plan-link" class="button" href="#plan">Get a plan</a>
       </div>
     </section>
 
@@ -64,6 +87,8 @@
       </div>
     </section>
   </main>
+
+  <p id="toast" class="toast" role="status"></p>
 
   <!-- Each link changes the end of the address, e.g. #plan. -->
   <nav class="tab-bar" aria-label="Main">
